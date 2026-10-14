@@ -21,7 +21,7 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 )
 
-
+// +kubebuilder:validation:Enum={Cordon,Manual}
 type TriggerType string 
 
 type Trigger struct {
@@ -46,7 +46,6 @@ type StoreReference struct {
 }
 
 // MigrationPolicySpec defines the desired state of MigrationPolicy
-// +kubebuilder:resource:shortName=mp
 type MigrationPolicySpec struct {
 
 	// +required
@@ -65,7 +64,7 @@ type MigrationPolicySpec struct {
     // +optional
     // +kubebuilder:default=30
 	// +kubebuilder:validation:Minimum=1
-    MaxPauseSeconds *int32 `json:"maxPauseSeconds"`
+    MaxPauseSeconds *int32 `json:"maxPauseSeconds,omitempty"`
 }
 
 // MigrationPolicyStatus defines the observed state of MigrationPolicy.
@@ -93,7 +92,7 @@ type MigrationPolicyStatus struct {
 
 // +kubebuilder:object:root=true
 // +kubebuilder:subresource:status
-
+// +kubebuilder:resource:shortName=mp
 // MigrationPolicy is the Schema for the migrationpolicies API
 type MigrationPolicy struct {
 	metav1.TypeMeta `json:",inline"`
