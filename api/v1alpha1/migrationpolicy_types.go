@@ -70,6 +70,7 @@ type MigrationPolicySpec struct {
     // Lists the events that start a migration for matching pods
     Triggers []Trigger `json:"triggers"`
     // +optional 
+    // +kubebuilder:default={}
     // Sets the rules a node must pass to recieve a migrated pod
     TargetSelection *TargetSelection `json:"targetSelection,omitempty"`
 
