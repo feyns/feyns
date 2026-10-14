@@ -95,6 +95,11 @@ spec:
                     type: object
                 type: object
                 x-kubernetes-map-type: atomic
+                x-kubernetes-validations:
+                - message: selector must match at least one label; an empty selector
+                    would select every pod
+                  rule: (has(self.matchLabels) && size(self.matchLabels) > 0) || (has(self.matchExpressions)
+                    && size(self.matchExpressions) > 0)
               storeRef:
                 description: Names the CheckpointStore where checkpoint archives are
                   written

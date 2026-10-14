@@ -63,6 +63,7 @@ type StoreReference struct {
 // MigrationPolicySpec defines the desired state of MigrationPolicy
 type MigrationPolicySpec struct {
 	// +required
+	// +kubebuilder:validation:XValidation:rule="(has(self.matchLabels) && size(self.matchLabels) > 0) || (has(self.matchExpressions) && size(self.matchExpressions) > 0)",message="selector must match at least one label; an empty selector would select every pod"
 	// Used to pick the pods that the current MigrationPolicy may migrate.
 	Selector *metav1.LabelSelector `json:"selector"`
 	// +required
