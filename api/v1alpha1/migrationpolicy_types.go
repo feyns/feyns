@@ -22,8 +22,8 @@ import (
 )
 
 // +kubebuilder:validation:Enum={Cordon,Manual}
-// An event that starts a migration 
-type TriggerType string 
+// An event that starts a migration
+type TriggerType string
 
 const (
 	// Migrated pods when their node is cordoned
@@ -64,25 +64,25 @@ type StoreReference struct {
 type MigrationPolicySpec struct {
 	// +required
 	// Used to pick the pods that the current MigrationPolicy may migrate.
-    Selector *metav1.LabelSelector  `json:"selector"`
-    // +required
-    // +kubebuilder:validation:MinItems=1
-    // Lists the events that start a migration for matching pods
-    Triggers []Trigger `json:"triggers"`
-    // +optional 
-    // +kubebuilder:default={}
-    // Sets the rules a node must pass to recieve a migrated pod
-    TargetSelection *TargetSelection `json:"targetSelection,omitempty"`
+	Selector *metav1.LabelSelector `json:"selector"`
+	// +required
+	// +kubebuilder:validation:MinItems=1
+	// Lists the events that start a migration for matching pods
+	Triggers []Trigger `json:"triggers"`
+	// +optional
+	// +kubebuilder:default={}
+	// Sets the rules a node must pass to recieve a migrated pod
+	TargetSelection *TargetSelection `json:"targetSelection,omitempty"`
 
-    // +required
-    // Names the CheckpointStore where checkpoint archives are written
-    StoreRef StoreReference `json:"storeRef"`
+	// +required
+	// Names the CheckpointStore where checkpoint archives are written
+	StoreRef StoreReference `json:"storeRef"`
 
-    // +optional
-    // +kubebuilder:default=30
+	// +optional
+	// +kubebuilder:default=30
 	// +kubebuilder:validation:Minimum=1
 	// Longest duration that a pod may stay frozen. Uf migration takes longer, it is aborted and the pod is evicted
-    MaxPauseSeconds *int32 `json:"maxPauseSeconds,omitempty"`
+	MaxPauseSeconds *int32 `json:"maxPauseSeconds,omitempty"`
 }
 
 // MigrationPolicyStatus defines the observed state of MigrationPolicy.
