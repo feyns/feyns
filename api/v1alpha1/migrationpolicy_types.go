@@ -22,58 +22,70 @@ import (
 )
 
 // +kubebuilder:validation:Enum={Cordon,Manual}
+// An event that starts a migration 
 type TriggerType string 
 
+const (
+	// Migrated pods when their node is cordoned
+	TriggerTypeCordon TriggerType = "Cordon"
+	// Migrates pods when a user creates a migration
+	TriggerTypeManual TriggerType = "Manual"
+)
+
+// Any event that makes the MigrationPolicy migrate matching pods
 type Trigger struct {
 	// +required
+	// An event which starts the migration
 	Type TriggerType `json:"type"`
 }
 
+// TargetSelection holds the rules a node must posess to recieve a migrated pod
 type TargetSelection struct {
 	// +optional
 	// +kubebuilder:default=true
+	// Requires the target node to have the same architecture as the source node
 	SameArch *bool `json:"sameArch,omitempty"`
 
 	// +optional
 	// +kubebuilder:default=true
+	// Requires the target node to run the same kernel family as the source node
 	RequireKernelFamily *bool `json:"requireKernelFamily,omitempty"`
 }
 
+// StoreReference names the CheckpointStore that holds checkpointed archives
 type StoreReference struct {
 	// +required
 	// +kubebuilder:validation:MinLength=1
+	// Name of the cluster-scoped CheckpointStore
 	Name string `json:"name"`
 }
 
 // MigrationPolicySpec defines the desired state of MigrationPolicy
 type MigrationPolicySpec struct {
-
 	// +required
+	// Used to pick the pods that the current MigrationPolicy may migrate.
     Selector *metav1.LabelSelector  `json:"selector"`
-
     // +required
     // +kubebuilder:validation:MinItems=1
+    // Lists the events that start a migration for matching pods
     Triggers []Trigger `json:"triggers"`
-
     // +optional 
+    // Sets the rules a node must pass to recieve a migrated pod
     TargetSelection *TargetSelection `json:"targetSelection,omitempty"`
 
     // +required
+    // Names the CheckpointStore where checkpoint archives are written
     StoreRef StoreReference `json:"storeRef"`
 
     // +optional
     // +kubebuilder:default=30
 	// +kubebuilder:validation:Minimum=1
+	// Longest duration that a pod may stay frozen. Uf migration takes longer, it is aborted and the pod is evicted
     MaxPauseSeconds *int32 `json:"maxPauseSeconds,omitempty"`
 }
 
 // MigrationPolicyStatus defines the observed state of MigrationPolicy.
 type MigrationPolicyStatus struct {
-	// INSERT ADDITIONAL STATUS FIELD - define observed state of cluster
-	// Important: Run "make" to regenerate code after modifying this file
-
-	// For Kubernetes API conventions, see:
-	// https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#typical-status-properties
 
 	// conditions represent the current state of the MigrationPolicy resource.
 	// Each condition has a unique type and reflects the status of a specific aspect of the resource.
