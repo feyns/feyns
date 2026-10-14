@@ -107,6 +107,7 @@ spec:
                 - name
                 type: object
               targetSelection:
+                default: {}
                 description: Sets the rules a node must pass to recieve a migrated
                   pod
                 properties:
