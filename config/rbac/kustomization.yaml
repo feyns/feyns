@@ -22,6 +22,9 @@ resources:
 # default, aiding admins in cluster management. Those roles are
 # not used by the feyns itself. You can comment the following lines
 # if you do not want those helpers be installed with your Project.
+- clusterstore_admin_role.yaml
+- clusterstore_editor_role.yaml
+- clusterstore_viewer_role.yaml
 - migrationpolicy_admin_role.yaml
 - migrationpolicy_editor_role.yaml
 - migrationpolicy_viewer_role.yaml
