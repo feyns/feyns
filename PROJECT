@@ -18,12 +18,4 @@ resources:
   kind: MigrationPolicy
   path: github.com/feyns/feyns/api/v1alpha1
   version: v1alpha1
-- api:
-    crdVersion: v1
-    namespaced: true
-  domain: io
-  group: feyns
-  kind: ClusterStore
-  path: github.com/feyns/feyns/api/v1alpha1
-  version: v1alpha1
 version: "3"

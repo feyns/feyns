@@ -1,5 +1,4 @@
 ## Append samples of your project ##
 resources:
 - feyns_v1alpha1_migrationpolicy.yaml
-- feyns_v1alpha1_clusterstore.yaml
 # +kubebuilder:scaffold:manifestskustomizesamples
