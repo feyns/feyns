@@ -39,11 +39,58 @@ spec:
           spec:
             description: spec defines the desired state of CheckpointStore
             properties:
-              foo:
-                description: foo is an example field of CheckpointStore. Edit checkpointstore_types.go
-                  to remove/update
+              s3:
+                description: s3 configures the bucket. Required when type is S3.
+                properties:
+                  encryption:
+                    description: encryption configures server-side encryption. Archives
+                      are always sent over TLS.
+                    properties:
+                      kmsKeyID:
+                        description: kmsKeyID is the KMS key to encrypt archives with.
+                          If empty, the bucket's default encryption is used.
+                        type: string
+                    type: object
+                  endpoint:
+                    description: endpoint is the URL of an S3-compatible store such
+                      as MinIO or R2. Leave empty for AWS.
+                    pattern: ^https?://
+                    type: string
+                  forcePathStyle:
+                    default: false
+                    description: forcePathStyle addresses the bucket as endpoint/bucket
+                      instead of bucket.endpoint. MinIO usually needs it.
+                    type: boolean
+                  region:
+                    description: region of the bucket. S3-compatible stores such as
+                      MinIO accept any value.
+                    minLength: 1
+                    type: string
+                  uri:
+                    description: URI is the bucket URI used to access.
+                    maxLength: 1024
+                    minLength: 3
+                    type: string
+                    x-kubernetes-validations:
+                    - message: uri must be a URL
+                      rule: isURL(self)
+                    - message: uri must start with s3://
+                      rule: isURL(self) && url(self).getScheme() == 's3'
+                required:
+                - region
+                - uri
+                type: object
+              type:
+                description: type is the kind of store. Only S3 is supported today.
+                enum:
+                - S3
                 type: string
+            required:
+            - type
             type: object
+            x-kubernetes-validations:
+            - message: s3 must be set when type is S3
+              rule: self.type != 'S3' || has(self.s3)
           status:
             description: status defines the observed state of CheckpointStore
             properties:
@@ -116,6 +163,11 @@ spec:
                 x-kubernetes-list-map-keys:
                 - type
                 x-kubernetes-list-type: map
+              observedGeneration:
+                description: observedGeneration is the metadata.generation the controller
+                  last acted on.
+                format: int64
+                type: integer
             type: object
         required:
         - spec

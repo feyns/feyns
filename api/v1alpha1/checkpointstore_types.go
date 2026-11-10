@@ -21,19 +21,60 @@ import (
 	"k8s.io/apimachinery/pkg/runtime"
 )
 
-// EDIT THIS FILE!  THIS IS SCAFFOLDING FOR YOU TO OWN!
-// NOTE: json tags are required.  Any new fields you add must have json tags for the fields to be serialized.
+// StoreType is the kind of backend that a CheckpointStore
+// +kubebuilder:validation:Enum=S3
+type StoreType string
 
+const (
+	StoreTypeS3 StoreType = "S3"
+)
+
+// S3Encryption configures server-side encryption for archives in the bucket.
+type S3Encryption struct {
+	// kmsKeyID is the KMS key to encrypt archives with. If empty, the bucket's default encryption is used.
+	// +optional
+	KMSKeyID string `json:"kmsKeyID,omitempty"`
+}
+
+type S3Store struct {
+	// URI is the bucket URI used to access.
+	// +required
+	// +kubebuilder:validation:MinLength=3
+	// +kubebuilder:validation:MaxLength=1024
+	// +kubebuilder:validation:XValidation:rule="isURL(self)",message="uri must be a URL"
+	// +kubebuilder:validation:XValidation:rule="isURL(self) && url(self).getScheme() == 's3'",message="uri must start with s3://"
+	URI string `json:"uri"`
+
+	// region of the bucket. S3-compatible stores such as MinIO accept any value.
+	// +required
+	// +kubebuilder:validation:MinLength=1
+	Region string `json:"region"`
+
+	// endpoint is the URL of an S3-compatible store such as MinIO or R2. Leave empty for AWS.
+	// +optional
+	// +kubebuilder:validation:Pattern=`^https?://`
+	Endpoint string `json:"endpoint,omitempty"`
+
+	// forcePathStyle addresses the bucket as endpoint/bucket instead of bucket.endpoint. MinIO usually needs it.
+	// +optional
+	// +kubebuilder:default=false
+	ForcePathStyle *bool `json:"forcePathStyle,omitempty"`
+
+	// encryption configures server-side encryption. Archives are always sent over TLS.
+	// +optional
+	Encryption *S3Encryption `json:"encryption,omitempty"`
+}
+
+// +kubebuilder:validation:XValidation:rule="self.type != 'S3' || has(self.s3)",message="s3 must be set when type is S3"
 // CheckpointStoreSpec defines the desired state of CheckpointStore
 type CheckpointStoreSpec struct {
-	// INSERT ADDITIONAL SPEC FIELDS - desired state of cluster
-	// Important: Run "make" to regenerate code after modifying this file
-	// The following markers will use OpenAPI v3 schema to validate the value
-	// More info: https://book.kubebuilder.io/reference/markers/crd-validation.html
+	// type is the kind of store. Only S3 is supported today.
+	// +required
+	Type StoreType `json:"type"`
 
-
+	// s3 configures the bucket. Required when type is S3.
 	// +optional
-	Foo *string `json:"foo,omitempty"`
+	S3 *S3Store `json:"s3,omitempty"`
 }
 
 // CheckpointStoreStatus defines the observed state of CheckpointStore.
@@ -57,6 +98,10 @@ type CheckpointStoreStatus struct {
 	// +listMapKey=type
 	// +optional
 	Conditions []metav1.Condition `json:"conditions,omitempty"`
+
+	// observedGeneration is the metadata.generation the controller last acted on.
+	// +optional
+	ObservedGeneration int64 `json:"observedGeneration,omitempty"`
 }
 
 // +kubebuilder:object:root=true

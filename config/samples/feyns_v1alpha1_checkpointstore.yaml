@@ -6,4 +6,7 @@ metadata:
     app.kubernetes.io/managed-by: kustomize
   name: checkpointstore-sample
 spec:
-  # TODO(user): Add fields here
+  type: S3
+  s3:
+    uri: s3://feyns-checkpoints/archives
+    region: ap-south-1
