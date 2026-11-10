@@ -2,4 +2,5 @@
 resources:
 - feyns_v1alpha1_migrationpolicy.yaml
 - feyns_v1alpha1_checkpointstore.yaml
+- feyns_v1alpha1_migration.yaml
 # +kubebuilder:scaffold:manifestskustomizesamples

@@ -8,6 +8,7 @@ rules:
   - feyns.io
   resources:
   - migrationpolicies
+  - migrations
   verbs:
   - create
   - delete
@@ -20,12 +21,14 @@ rules:
   - feyns.io
   resources:
   - migrationpolicies/finalizers
+  - migrations/finalizers
   verbs:
   - update
 - apiGroups:
   - feyns.io
   resources:
   - migrationpolicies/status
+  - migrations/status
   verbs:
   - get
   - patch

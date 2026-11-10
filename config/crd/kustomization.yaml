@@ -4,6 +4,7 @@
 resources:
 - bases/feyns.io_migrationpolicies.yaml
 - bases/feyns.io_checkpointstores.yaml
+- bases/feyns.io_migrations.yaml
 # +kubebuilder:scaffold:crdkustomizeresource
 
 patches:
