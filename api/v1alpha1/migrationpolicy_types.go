@@ -39,7 +39,7 @@ type Trigger struct {
 	Type TriggerType `json:"type"`
 }
 
-// TargetSelection holds the rules a node must posess to recieve a migrated pod
+// TargetSelection holds the rules a node must possess to receive a migrated pod
 type TargetSelection struct {
 	// +optional
 	// +kubebuilder:default=true
@@ -72,7 +72,7 @@ type MigrationPolicySpec struct {
 	Triggers []Trigger `json:"triggers"`
 	// +optional
 	// +kubebuilder:default={}
-	// Sets the rules a node must pass to recieve a migrated pod
+	// Sets the rules a node must pass to receive a migrated pod
 	TargetSelection *TargetSelection `json:"targetSelection,omitempty"`
 
 	// +required
@@ -82,7 +82,7 @@ type MigrationPolicySpec struct {
 	// +optional
 	// +kubebuilder:default=30
 	// +kubebuilder:validation:Minimum=1
-	// Longest duration that a pod may stay frozen. Uf migration takes longer, it is aborted and the pod is evicted
+	// Longest duration that a pod may stay frozen. If a migration takes longer, it is aborted and the pod is evicted
 	MaxPauseSeconds *int32 `json:"maxPauseSeconds,omitempty"`
 }
 

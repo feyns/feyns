@@ -54,7 +54,13 @@ var _ = Describe("MigrationPolicy Controller", func() {
 						Name:      resourceName,
 						Namespace: resourceNamespace,
 					},
-					// TODO(user): Specify other spec details if needed.
+					Spec: feynsv1alpha1.MigrationPolicySpec{
+						Selector: &metav1.LabelSelector{
+							MatchLabels: map[string]string{"feyns.io/enabled": "true"},
+						},
+						Triggers: []feynsv1alpha1.Trigger{{Type: feynsv1alpha1.TriggerTypeCordon}},
+						StoreRef: feynsv1alpha1.StoreReference{Name: "s3-checkpoints"},
+					},
 				}
 				Expect(k8sClient.Create(ctx, resource)).To(Succeed())
 			}
