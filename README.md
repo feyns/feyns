@@ -71,7 +71,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up, make a change and get 
 - Design changes larger than a bug fix start as a short proposal in `docs/proposals/`.
 - Every pull request needs approval from someone other than its author. No self-merge.
 
-GOVERNANCE, MAINTAINERS, SECURITY and CODE_OF_CONDUCT files are coming. Until SECURITY.md exists, please do not report security issues in public issues; contact the maintainer directly.
+Everyone taking part in Feyns follows the [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem, see [SECURITY.md](SECURITY.md); please do not open a public issue for it. GOVERNANCE and MAINTAINERS files are coming.
 
 ## Licence
 

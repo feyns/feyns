@@ -9,7 +9,9 @@ Thanks for helping. Feyns is pre-alpha, so the API and the code layout still cha
 - Improve the docs, the samples or the error messages.
 - Write a proposal for a design change (see below).
 
-Please do not report security issues in public issues. Until `SECURITY.md` exists, contact the maintainer directly.
+Please do not report security issues in public issues. Follow [SECURITY.md](SECURITY.md) instead.
+
+Everyone taking part in Feyns follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Set up
 
